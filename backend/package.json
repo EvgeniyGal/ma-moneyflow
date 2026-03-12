@@ -1,0 +1,22 @@
+{
+  "name": "moneyflow-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "drizzle-orm": "^0.38.0",
+    "@neondatabase/serverless": "^0.10.3",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "express-validator": "^7.0.1",
+    "express-rate-limit": "^7.1.5"
+  }
+}

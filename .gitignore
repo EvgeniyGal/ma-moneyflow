@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Build and output
+dist/
+build/
+*.tsbuildinfo
+backend/uploads/
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# React Native / Metro
+mobile/.bundle
+mobile/android/app/build/
+mobile/android/build/
+mobile/ios/build/
+mobile/.gradle/
+*.keystore
+!debug.keystore
+
+# Backend (Node)
+backend/dist/
+backend/uploads/
+
+# Testing / coverage
+coverage/
+.nyc_output/
+
+# Optional
+*.local

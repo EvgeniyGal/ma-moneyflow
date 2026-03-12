@@ -1,0 +1,149 @@
+schema: spec-driven
+
+context: |
+  Project: MoneyFlow – Personal Finance Mobile Application (Android)
+
+  Overview:
+    A modern Android mobile application that allows users to track and manage
+    personal incomes and expenditures. The app provides intuitive interfaces,
+    file attachments for transactions, analytics dashboards, and secure cloud
+    synchronization.
+
+  Domain:
+    Personal finance, expense tracking, budgeting, and analytics.
+
+  Architecture:
+    - Frontend: React Native
+    - Backend: Node.js (Express, Dockerized)
+    - API: REST API
+    - Database: Neon (PostgreSQL)
+    - File storage: Local storage service on the backend (server file system)
+    - Deployment: Vercel serverless functions for API, Neon PostgreSQL, env
+      vars managed via Vercel dashboard
+
+  Core features:
+    - User accounts with email/password authentication and secure JWT sessions
+    - Full CRUD for transactions with support for:
+      * Type (income or expense)
+      * Amount, currency, quantity (optional)
+      * Date and time
+      * Description
+      * Category and tags
+    - File attachments: bills, receipts, invoices stored on backend
+    - Analytics:
+      * Daily, weekly, monthly analytics
+      * Category breakdown
+      * Pie, line, and bar charts
+    - Mobile app screens:
+      * Login, registration
+      * Dashboard, transaction list, transaction details
+      * Add transaction
+      * Analytics dashboard
+      * Settings
+
+  Backend:
+    - Tech stack: Node.js, Express, PostgreSQL (Neon) with Drizzle ORM, Docker
+    - Main tables: users, transactions, categories, tags, files
+    - Transactions table fields: id, user_id, type, amount, currency,
+      quantity, description, created_at, updated_at
+    - REST endpoints:
+        Auth:
+          - POST /auth/login
+          - POST /auth/register
+        Transactions:
+          - GET /transactions
+          - POST /transactions
+          - PUT /transactions/:id
+          - DELETE /transactions/:id
+        Files:
+          - POST /files/upload
+          - GET /files/:id
+        Analytics:
+          - GET /analytics/daily
+          - GET /analytics/weekly
+          - GET /analytics/monthly
+
+  Mobile app:
+    - Framework: React Native (Android target)
+    - Navigation: react-navigation
+    - State management: zustand
+    - UI and gestures:
+      * react-native-paper
+      * react-native-reanimated
+      * react-native-gesture-handler
+    - Charts:
+      * react-native-chart-kit
+      * victory-native
+    - Storage: react-native-mmkv (also used for secure token storage)
+    - Forms: react-hook-form
+    - Networking: axios
+    - File handling:
+      * react-native-document-picker
+      * react-native-image-picker
+
+  UI requirements:
+    - Follow modern mobile design principles
+    - Use a colorful but consistent palette
+    - Smooth animations and gesture support
+    - Support dark mode
+
+  Security:
+    - Email/password auth with React-based flow on client
+    - JWTs issued by backend after login/register
+    - Password hashing with bcrypt
+    - HTTPS for all API communication
+    - Input validation on both client and server
+    - Secure token storage using react-native-mmkv
+    - Basic protections: rate limiting and brute-force protection
+
+  Additional features to consider:
+    - Export reports (PDF, CSV)
+    - Multi-currency support
+    - Budget planning
+    - AI spending insights
+    - Recurring transactions (automatic monthly expenses and incomes)
+    - Cloud backup and synchronization
+    - Shared family budgets
+    - Smart notifications for unusual spending
+
+rules:
+  proposal:
+    - Keep proposals aligned with the scope and constraints defined in doc/trd.md.
+    - Clearly describe which parts of the MoneyFlow TRD are in scope and out of scope for the change.
+    - Include a short overview, goals, and any risks or open questions.
+
+  specs:
+    - Reflect the architecture and feature set from doc/trd.md, especially sections on key features, backend, mobile app, UI requirements, and security.
+    - Specify APIs, data models, and screens in terms consistent with the TRD (e.g., transaction fields, analytics types, and endpoints).
+    - Call out dependencies on specific React Native and backend libraries when relevant.
+    - When describing data access to Neon PostgreSQL, assume Drizzle ORM is used as the primary abstraction.
+
+  design:
+    - "Ensure visual design follows the TRD UI requirements: modern look, colorful but consistent palette, smooth animations, gesture support, and dark mode."
+    - When designing screens, always cover the core flows: auth, dashboard, transactions CRUD, analytics dashboards, and settings.
+    - Prefer reusable UI patterns and components that match React Native and react-native-paper conventions.
+
+  tasks:
+    - Break work into tasks that map to the TRD structure: backend (API + DB), mobile app screens, analytics, security, deployment, and additional features.
+    - Ensure there is at least one task for: auth, transactions CRUD, file attachments, analytics, and deployment configuration.
+    - Keep individual tasks small and focused (ideally completable within a few hours).
+    - Reference relevant TRD sections (e.g., "TRD §3.2 Transactions") in task descriptions when helpful.
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
